@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ROTHNA | Portfolio</title>
+  <title>SOUNG ROTHNA</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
@@ -38,21 +38,14 @@
       min-height: 100vh;
     }
 
-    /* Fixed Luxury Dark Teal & Gold Geometric Background */
+    /* Fixed Custom Image Background (បង្ហាញពេញទាំង ៤ ជ្រុង) */
     .luxury-bg {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 80% 40%, #074144 0%, #032629 45%, #010e10 100%);
+      background: #010e10 url('picture/background.png') center center / 100% 100% no-repeat;
       overflow: hidden;
-    }
-
-    .luxury-bg svg {
-      width: 100%;
-      height: 100%;
-      display: block;
     }
 
     /* Preloader Splash Screen */
@@ -114,43 +107,6 @@
       background: linear-gradient(180deg, rgba(245,193,108,0.22) 0%, rgba(212,154,58,0.06) 100%);
       border: 1px solid rgba(245,193,108,0.45);
       box-shadow: 0 4px 20px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,235,175,0.25);
-    }
-
-    /* 3D Hero Folder Card */
-    .folder-scene {
-      perspective: 1200px;
-    }
-    .folder-card {
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.15s ease-out;
-      will-change: transform;
-    }
-    .folder-tab-back {
-      position: absolute;
-      top: -28px;
-      right: 0;
-      width: 34%;
-      height: 36px;
-      background: linear-gradient(180deg, #0b3c3f 0%, #052527 100%);
-      border: 1px solid rgba(245,193,108,0.28);
-      border-bottom: none;
-      border-radius: 14px 14px 0 0;
-    }
-    .folder-body {
-      position: relative;
-      background: linear-gradient(145deg, rgba(7, 45, 48, 0.88) 0%, rgba(2, 18, 20, 0.94) 100%);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(245,193,108,0.28);
-      border-radius: 16px 0 16px 16px;
-      box-shadow: 0 30px 60px rgba(0,0,0,0.65), inset 0 1px 0 rgba(245,193,108,0.2);
-      overflow: hidden;
-    }
-    .folder-sheen {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(245,193,108,0.14), transparent 55%);
     }
 
     /* Infinite Marquee */
@@ -230,57 +186,45 @@
       transform: translateY(0);
     }
   </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body class="antialiased selection:bg-amberGold/30 selection:text-white">
 
-  <!-- LUXURY EMERALD & GOLD GEOMETRIC BACKGROUND -->
-  <div class="luxury-bg" aria-hidden="true">
-    <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="tealGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#063e41" />
-          <stop offset="60%" stop-color="#032123" />
-          <stop offset="100%" stop-color="#010e10" />
-        </linearGradient>
-        <linearGradient id="tealGrad2" x1="0%" y1="0%" x2="100%" y2="80%">
-          <stop offset="0%" stop-color="#02191b" />
-          <stop offset="100%" stop-color="#053235" />
-        </linearGradient>
-        <linearGradient id="goldLine" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#6b4710" stop-opacity="0.2" />
-          <stop offset="45%" stop-color="#f5c16c" stop-opacity="1" />
-          <stop offset="55%" stop-color="#fff0c4" stop-opacity="1" />
-          <stop offset="100%" stop-color="#8a5d17" stop-opacity="0.1" />
-        </linearGradient>
-        <linearGradient id="goldLine2" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#7c5213" stop-opacity="0.1" />
-          <stop offset="50%" stop-color="#f5c16c" stop-opacity="0.95" />
-          <stop offset="100%" stop-color="#ffe7a8" stop-opacity="0.2" />
-        </linearGradient>
-        <filter id="goldGlow" x="-30%" y="-30%" width="160%" height="160%">
-          <feGaussianBlur stdDeviation="5" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-        <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="10" dy="10" stdDeviation="25" flood-color="#000000" flood-opacity="0.7" />
-        </filter>
-      </defs>
+  <!-- CUSTOM BACKGROUND IMAGE -->
+  <div class="luxury-bg" aria-hidden="true"></div>
 
-      <!-- Dark left overlapping geometric layers -->
-      <polygon points="0,0 420,0 180,380 0,680" fill="url(#tealGrad2)" filter="url(#softShadow)" />
-      <polygon points="0,680 220,330 620,1080 0,1080" fill="#010e10" filter="url(#softShadow)" />
-      <polygon points="220,330 580,690 1220,1080 620,1080" fill="url(#tealGrad1)" filter="url(#softShadow)" />
-      <polygon points="340,180 720,0 1920,0 1920,1080 1220,1080 580,690 220,330" fill="url(#tealGrad1)" opacity="0.55" />
-
-      <!-- Glowing Gold Accent Lines -->
-      <line x1="0" y1="680" x2="380" y2="0" stroke="url(#goldLine)" stroke-width="4" filter="url(#goldGlow)" />
-      <line x1="340" y1="180" x2="700" y2="0" stroke="url(#goldLine)" stroke-width="3" filter="url(#goldGlow)" />
-      <line x1="220" y1="360" x2="620" y2="1080" stroke="url(#goldLine2)" stroke-width="4" filter="url(#goldGlow)" />
-      <line x1="470" y1="670" x2="1220" y2="1080" stroke="url(#goldLine2)" stroke-width="3.5" filter="url(#goldGlow)" />
-    </svg>
+  <!-- ផ្ទាំង Designer Tools អណ្ដែតលោតពាសពេញផ្ទៃ Background -->
+  <div class="sky-tools-layer" aria-hidden="true">
+    <div class="sky-tool sky-ps" style="--x: 9%; --y: 22%; --dur: 6.2s; --delay: 0s; --rot: -10deg;">
+      <span class="sky-badge badge-ps">Ps</span>
+      <span>Photoshop</span>
+    </div>
+    <div class="sky-tool sky-ai" style="--x: 84%; --y: 20%; --dur: 7.1s; --delay: -1.4s; --rot: 9deg;">
+      <span class="sky-badge badge-ai">Ai</span>
+      <span>Illustrator</span>
+    </div>
+    <div class="sky-tool sky-pr" style="--x: 12%; --y: 56%; --dur: 6.8s; --delay: -2.2s; --rot: 7deg;">
+      <span class="sky-badge badge-pr">Pr</span>
+      <span>Premiere</span>
+    </div>
+    <div class="sky-tool sky-ae" style="--x: 82%; --y: 58%; --dur: 7.6s; --delay: -0.9s; --rot: -8deg;">
+      <span class="sky-badge badge-ae">Ae</span>
+      <span>After Effects</span>
+    </div>
+    <div class="sky-tool sky-canva" style="--x: 22%; --y: 84%; --dur: 5.9s; --delay: -3.1s; --rot: -6deg;">
+      <span class="sky-badge badge-canva">Cv</span>
+      <span>Canva</span>
+    </div>
+    <div class="sky-tool sky-capcut" style="--x: 74%; --y: 83%; --dur: 6.5s; --delay: -2.7s; --rot: 8deg;">
+      <span class="sky-badge badge-capcut">Cc</span>
+      <span>CapCut</span>
+    </div>
+    <div class="sky-tool sky-ps" style="--x: 48%; --y: 16%; --dur: 8.2s; --delay: -4.0s; --rot: 5deg;">
+      <span class="sky-badge badge-ps">Ps</span>
+    </div>
+    <div class="sky-tool sky-canva" style="--x: 52%; --y: 89%; --dur: 7.4s; --delay: -1.8s; --rot: -5deg;">
+      <span class="sky-badge badge-canva">Cv</span>
+    </div>
   </div>
 
   <!-- PRELOADER SPLASH SCREEN -->
@@ -303,51 +247,16 @@
   </header>
 
   <!-- HERO SECTION -->
-  <section id="home" class="min-h-screen flex flex-col items-center justify-center px-6 pt-28 pb-16">
-    <div class="folder-scene w-full max-w-2xl">
-      <div id="folderCard" class="folder-card cursor-pointer">
-        <div class="folder-tab-back flex items-center justify-end pr-5">
-          <span class="text-xs text-amberGold">▲</span>
-        </div>
-        <div class="folder-body p-7 sm:p-11 min-h-[320px] sm:min-h-[370px] flex flex-col justify-between">
-          <div class="folder-sheen"></div>
-
-          <div class="flex items-center justify-between text-amberGold/80 text-xs tracking-widest uppercase">
-            <span>↘</span>
-            <span>2026</span>
-          </div>
-
-          <!-- ស្ទីលស្អាតស្អំ៖ ផ្ទៃខាងឆ្វេងជាឈ្មោះ ស្តាំជាកាតបង្រួមមានគែម -->
-          <div class="my-6 grid grid-cols-1 sm:grid-cols-12 items-center gap-6">
-            <div class="sm:col-span-5 space-y-2 text-center sm:text-left">
-              <p class="text-[11px] uppercase tracking-[0.25em] text-amberGold/80">Portfolio</p>
-              <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
-                SOUNG<br />ROTHNA
-              </h1>
-              <p class="text-xs text-slate-400">Designer &amp; Brand Identity</p>
-            </div>
-
-            <div class="sm:col-span-7 flex justify-center sm:justify-end">
-              <div class="w-full max-w-[340px] rounded-xl overflow-hidden border border-amberGold/35 shadow-[0_18px_40px_rgba(0,0,0,0.65)] -rotate-1 hover:rotate-0 transition-transform duration-300">
-                <img
-                  src="picture/card.png"
-                  alt="SOUNG ROTHNA Namecard"
-                  class="w-full h-auto object-contain block"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between text-xs text-slate-400 tracking-wider">
-            <span>VISUAL IDENTITY &amp; DESIGN</span>
-            <span class="text-amberGold/80">ROTHNA</span>
-          </div>
-        </div>
+  <section id="home" class="relative min-h-screen flex flex-col items-center justify-center pt-24 pb-14 px-4 sm:px-8 overflow-hidden">
+    <div class="card-stage">
+      <div class="card-sole-frame">
+        <img
+          src="picture/card.png"
+          alt="SOUNG ROTHNA Namecard"
+          class="card-sole-img"
+        />
       </div>
     </div>
-
-
-
   </section>
 
   <!-- DESIGNER SKILLS MARQUEE -->
@@ -542,25 +451,43 @@
       setTimeout(hidePreloader, 2500);
     })();
 
-    // 2. 3D Folder Tilt Parallax
-    const folderCard = document.getElementById('folderCard');
-    if (folderCard) {
-      const folderSheen = folderCard.querySelector('.folder-sheen');
-      folderCard.addEventListener('mousemove', (e) => {
-        const rect = folderCard.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width;
-        const y = (e.clientY - rect.top) / rect.height;
-        const rotateX = (0.5 - y) * 14;
-        const rotateY = (x - 0.5) * 16;
-        folderCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        if (folderSheen) {
-          folderSheen.style.setProperty('--mouse-x', `${x * 100}%`);
-          folderSheen.style.setProperty('--mouse-y', `${y * 100}%`);
+    // 2. 3D Card Tilt Parallax (គាំទ្រទាំង Mouse និង Touch លើទូរស័ព្ទ)
+    const cardStage = document.querySelector('.card-stage');
+    const cardFrame = document.querySelector('.card-sole-frame');
+
+    if (cardStage && cardFrame) {
+      function updateTilt(clientX, clientY) {
+        const rect = cardStage.getBoundingClientRect();
+        const x = (clientX - rect.left) / rect.width;
+        const y = (clientY - rect.top) / rect.height;
+
+        const rotateX = (0.5 - y) * 18;
+        const rotateY = (x - 0.5) * 20;
+
+        cardFrame.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+        cardFrame.style.setProperty('--mouse-x', `${x * 100}%`);
+        cardFrame.style.setProperty('--mouse-y', `${y * 100}%`);
+        cardFrame.classList.add('is-active');
+      }
+
+      function resetTilt() {
+        cardFrame.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        cardFrame.classList.remove('is-active');
+      }
+
+      cardStage.addEventListener('mousemove', (e) => {
+        updateTilt(e.clientX, e.clientY);
+      });
+      cardStage.addEventListener('mouseleave', resetTilt);
+
+      cardStage.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          const touch = e.touches[0];
+          updateTilt(touch.clientX, touch.clientY);
         }
-      });
-      folderCard.addEventListener('mouseleave', () => {
-        folderCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
-      });
+      }, { passive: true });
+      cardStage.addEventListener('touchend', resetTilt);
+      cardStage.addEventListener('touchcancel', resetTilt);
     }
 
     // 3. Active Navigation Pill on Scroll
