@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOUNG ROTHNA</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            amberGold: '#F5C16C',
+            burntOrange: '#D49A3A',
+            darkBg: '#021E20',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Background */
+    body {
+      background-color: #021d1f;
+      color: #e5e7eb;
+      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Fixed Custom Image Background (បង្ហាញពេញទាំង ៤ ជ្រុង) */
+    .luxury-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: #010e10 url('picture/background.png') center center / 100% 100% no-repeat;
+      overflow: hidden;
+    }
+
+    /* Preloader Splash Screen */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background-color: #021d1f;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    #preloader.is-done {
+      opacity: 0;
+      transform: translateY(-20px);
+      pointer-events: none;
+    }
+    .loader-brand {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #f8fafc;
+      margin-bottom: 16px;
+    }
+    .loader-brand span {
+      color: #f5c16c;
+    }
+    .loader-bar-bg {
+      width: 220px;
+      height: 4px;
+      background: rgba(245, 193, 108, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b8822a, #ffe29f, #d49a3a);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+
+    /* Metallic Pill Nav */
+    .nav-link {
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      color: #cbd5e1;
+      border: 1px solid transparent;
+      transition: all 0.3s ease;
+    }
+    .nav-link:hover {
+      color: #ffffff;
+    }
+    .nav-link.active {
+      color: #fef3c7;
+      background: linear-gradient(180deg, rgba(245,193,108,0.22) 0%, rgba(212,154,58,0.06) 100%);
+      border: 1px solid rgba(245,193,108,0.45);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,235,175,0.25);
+    }
+
+    /* Infinite Marquee */
+    .dev-marquee {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-top: 1px solid rgba(245,193,108,0.18);
+      border-bottom: 1px solid rgba(245,193,108,0.18);
+      background: rgba(2, 20, 22, 0.55);
+      backdrop-filter: blur(10px);
+      padding: 18px 0;
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    }
+    .dev-marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 48px;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .dev-marquee:hover .dev-marquee-track {
+      animation-play-state: paused;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      color: #e2e8f0;
+    }
+    .marquee-glyph {
+      color: #f5c16c;
+      font-weight: 700;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Circular Conic Tool Progress Rings */
+    .tool-ring {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: conic-gradient(#f5c16c var(--pct), rgba(245,193,108,0.16) var(--pct) 100%);
+      padding: 5px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+    .tool-ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #032022;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: #fef3c7;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.7s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased selection:bg-amberGold/30 selection:text-white">
+
+  <!-- CUSTOM BACKGROUND IMAGE -->
+  <div class="luxury-bg" aria-hidden="true"></div>
+
+  <!-- ផ្ទាំង Designer Tools អណ្ដែតលោតពាសពេញផ្ទៃ Background -->
+  <div class="sky-tools-layer" aria-hidden="true">
+    <div class="sky-tool sky-ps" style="--x: 9%; --y: 22%; --dur: 6.2s; --delay: 0s; --rot: -10deg;">
+      <span class="sky-badge badge-ps">Ps</span>
+      <span>Photoshop</span>
+    </div>
+    <div class="sky-tool sky-ai" style="--x: 84%; --y: 20%; --dur: 7.1s; --delay: -1.4s; --rot: 9deg;">
+      <span class="sky-badge badge-ai">Ai</span>
+      <span>Illustrator</span>
+    </div>
+    <div class="sky-tool sky-pr" style="--x: 12%; --y: 56%; --dur: 6.8s; --delay: -2.2s; --rot: 7deg;">
+      <span class="sky-badge badge-pr">Pr</span>
+      <span>Premiere</span>
+    </div>
+    <div class="sky-tool sky-ae" style="--x: 82%; --y: 58%; --dur: 7.6s; --delay: -0.9s; --rot: -8deg;">
+      <span class="sky-badge badge-ae">Ae</span>
+      <span>After Effects</span>
+    </div>
+    <div class="sky-tool sky-canva" style="--x: 22%; --y: 84%; --dur: 5.9s; --delay: -3.1s; --rot: -6deg;">
+      <span class="sky-badge badge-canva">Cv</span>
+      <span>Canva</span>
+    </div>
+    <div class="sky-tool sky-capcut" style="--x: 74%; --y: 83%; --dur: 6.5s; --delay: -2.7s; --rot: 8deg;">
+      <span class="sky-badge badge-capcut">Cc</span>
+      <span>CapCut</span>
+    </div>
+    <div class="sky-tool sky-ps" style="--x: 48%; --y: 16%; --dur: 8.2s; --delay: -4.0s; --rot: 5deg;">
+      <span class="sky-badge badge-ps">Ps</span>
+    </div>
+    <div class="sky-tool sky-canva" style="--x: 52%; --y: 89%; --dur: 7.4s; --delay: -1.8s; --rot: -5deg;">
+      <span class="sky-badge badge-canva">Cv</span>
+    </div>
+  </div>
+
+  <!-- PRELOADER SPLASH SCREEN -->
+  <div id="preloader" aria-label="Loading portfolio">
+    <div class="loader-brand">ROTHNA<span>.</span></div>
+    <div class="loader-bar-bg">
+      <div id="loader-bar" class="loader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- FIXED NAVIGATION -->
+  <header class="fixed top-0 left-0 right-0 z-50 flex justify-center pt-6 px-4">
+    <nav class="flex flex-wrap items-center justify-center gap-1 sm:gap-2 px-3 py-2 rounded-2xl bg-[#02191b]/70 backdrop-blur-md border border-amberGold/25 shadow-xl">
+      <a href="#home" class="nav-link active" data-section="home">Home</a>
+      <a href="#about" class="nav-link" data-section="about">About me</a>
+      <a href="#why" class="nav-link" data-section="why">Why me</a>
+      <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+      <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="relative min-h-screen flex flex-col items-center justify-center pt-24 pb-14 px-4 sm:px-8 overflow-hidden">
+    <div class="card-stage">
+      <div class="card-sole-frame">
+        <img
+          src="picture/card.png"
+          alt="SOUNG ROTHNA Namecard"
+          class="card-sole-img"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGNER SKILLS MARQUEE -->
+  <div class="dev-marquee" aria-label="Designer skills marquee">
+    <div class="dev-marquee-track">
+      <!-- Set 1 -->
+      <div class="marquee-item"><span class="marquee-glyph">✦</span><span>Brand Identity</span></div>
+      <div class="marquee-item"><span class="marquee-glyph">◈</span><span>Adobe Illustrator</span></div>
+      <div class="marquee-item"><span class="marquee-glyph">⬡</span><span>Photoshop</span></div>
+      <div class="marquee-item"><span class="marquee-glyph">⌘</span><span>Figma</span></div>
+      <div class="marquee-item"><span class="marquee-glyph">↘</span><span>UX/UI Design</span></div>
+      <div class="marquee-item"><span class="marquee-glyph">Aa</span><span>Typography</span></div>
+      <div class="marquee-item"><span class="marquee-glyph">◎</span><span>CorelDRAW</span></div>
+      <div class="marquee-item"><span class="marquee-glyph">▶</span><span>CapCut</span></div>
+      <div class="marquee-item"><span class="marquee-glyph">◆</span><span>Motion Graphics</span></div>
+      <div class="marquee-item"><span class="marquee-glyph">★</span><span>Art Direction</span></div>
+      <!-- Set 2 (Duplicate for seamless loop) -->
+      <div class="marquee-item" aria-hidden="true"><span class="marquee-glyph">✦</span><span>Brand Identity</span></div>
+      <div class="marquee-item" aria-hidden="true"><span class="marquee-glyph">◈</span><span>Adobe Illustrator</span></div>
+      <div class="marquee-item" aria-hidden="true"><span class="marquee-glyph">⬡</span><span>Photoshop</span></div>
+      <div class="marquee-item" aria-hidden="true"><span class="marquee-glyph">⌘</span><span>Figma</span></div>
+      <div class="marquee-item" aria-hidden="true"><span class="marquee-glyph">↘</span><span>UX/UI Design</span></div>
+      <div class="marquee-item" aria-hidden="true"><span class="marquee-glyph">Aa</span><span>Typography</span></div>
+      <div class="marquee-item" aria-hidden="true"><span class="marquee-glyph">◎</span><span>CorelDRAW</span></div>
+      <div class="marquee-item" aria-hidden="true"><span class="marquee-glyph">▶</span><span>CapCut</span></div>
+      <div class="marquee-item" aria-hidden="true"><span class="marquee-glyph">◆</span><span>Motion Graphics</span></div>
+      <div class="marquee-item" aria-hidden="true"><span class="marquee-glyph">★</span><span>Art Direction</span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT ME & DESIGN TOOLS -->
+  <section id="about" class="max-w-4xl mx-auto px-6 py-24 reveal">
+    <div class="flex items-center gap-3 mb-8">
+      <h2 class="text-4xl sm:text-5xl font-bold text-white">About Me</h2>
+      <span class="text-3xl text-amberGold font-bold">↘</span>
+    </div>
+
+    <div class="space-y-5 text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+      <p>
+        A creative brand designer specializing in strategic visual solutions that help businesses stand out, build trust, and connect with their target audience.
+      </p>
+      <p>
+        I create high-quality brand identities, social media content, marketing materials, flyers, and landing pages that blend creativity with strategy. Every design is crafted with precision and purpose to elevate your brand and support your business goals.
+      </p>
+    </div>
+
+    <div class="mt-20">
+      <div class="flex items-center gap-3 mb-10">
+        <h3 class="text-3xl sm:text-4xl font-bold text-white">Design Tools</h3>
+        <span class="text-2xl text-amberGold font-bold">↘</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-8 text-center">
+        <div class="flex flex-col items-center gap-3">
+          <div class="tool-ring" style="--pct: 82%;">
+            <div class="tool-ring-inner">Cd</div>
+          </div>
+          <span class="text-xs text-slate-200">CorelDRAW</span>
+        </div>
+        <div class="flex flex-col items-center gap-3">
+          <div class="tool-ring" style="--pct: 90%;">
+            <div class="tool-ring-inner">Ps</div>
+          </div>
+          <span class="text-xs text-slate-200">Photoshop</span>
+        </div>
+        <div class="flex flex-col items-center gap-3">
+          <div class="tool-ring" style="--pct: 92%;">
+            <div class="tool-ring-inner">Ai</div>
+          </div>
+          <span class="text-xs text-slate-200">Adobe Illustrator</span>
+        </div>
+        <div class="flex flex-col items-center gap-3">
+          <div class="tool-ring" style="--pct: 78%;">
+            <div class="tool-ring-inner">Cc</div>
+          </div>
+          <span class="text-xs text-slate-200">CapCut</span>
+        </div>
+        <div class="flex flex-col items-center gap-3">
+          <div class="tool-ring" style="--pct: 85%;">
+            <div class="tool-ring-inner">AI</div>
+          </div>
+          <span class="text-xs text-slate-200">ChatGPT</span>
+        </div>
+      </div>
+
+      <p class="mt-10 text-slate-300 text-sm sm:text-base max-w-2xl">
+        Also explore AI tools and try to integrate them across design, direction, concept development, and creative exploration.
+      </p>
+    </div>
+  </section>
+
+  <!-- WHY ME -->
+  <section id="why" class="max-w-4xl mx-auto px-6 py-24 reveal">
+    <div class="flex items-center gap-3 mb-12">
+      <h2 class="text-4xl sm:text-5xl font-bold text-white">Why Me</h2>
+      <span class="text-3xl text-amberGold font-bold">↘</span>
+    </div>
+
+    <div class="space-y-10 max-w-2xl">
+      <div>
+        <h3 class="text-2xl font-semibold text-amberGold mb-2">Experience</h3>
+        <p class="text-slate-200 leading-relaxed">
+          Delivering creative solutions across branding, print, digital, and marketing design.
+        </p>
+      </div>
+      <div>
+        <h3 class="text-2xl font-semibold text-amberGold mb-2">Strategic Design Thinking</h3>
+        <p class="text-slate-200 leading-relaxed">
+          I don't just create beautiful designs. I create designs that solve problems and achieve business goals.
+        </p>
+      </div>
+      <div>
+        <h3 class="text-2xl font-semibold text-amberGold mb-2">Attention to Detail</h3>
+        <p class="text-slate-200 leading-relaxed">
+          Every project is crafted with precision, ensuring consistency, quality, and professionalism.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="max-w-4xl mx-auto px-6 py-24 reveal">
+    <div class="flex items-center gap-3 mb-12">
+      <h2 class="text-4xl sm:text-5xl font-bold text-white">Projects</h2>
+      <span class="text-3xl text-amberGold font-bold">↘</span>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-6">
+      <article class="p-6 rounded-2xl bg-[#032326]/70 backdrop-blur-md border border-amberGold/20 hover:border-amberGold/60 transition">
+        <span class="text-xs text-amberGold uppercase tracking-widest">Branding</span>
+        <h3 class="text-xl font-bold text-white mt-2">Visual Identity System</h3>
+        <p class="text-sm text-slate-300 mt-2">Logo, typography, color palette, and social media templates tailored for modern brands.</p>
+      </article>
+      <article class="p-6 rounded-2xl bg-[#032326]/70 backdrop-blur-md border border-amberGold/20 hover:border-amberGold/60 transition">
+        <span class="text-xs text-amberGold uppercase tracking-widest">Social Media</span>
+        <h3 class="text-xl font-bold text-white mt-2">Promotional Posters &amp; Flyers</h3>
+        <p class="text-sm text-slate-300 mt-2">High-impact campaign visuals and marketing graphics designed to boost engagement.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="max-w-4xl mx-auto px-6 py-24 reveal">
+    <div class="flex items-center gap-3 mb-10">
+      <h2 class="text-4xl sm:text-5xl font-bold text-white">Contact</h2>
+      <span class="text-3xl text-amberGold font-bold">↘</span>
+    </div>
+
+    <form id="contactForm" class="max-w-xl space-y-4">
+      <input type="text" placeholder="Your Name" required class="w-full px-4 py-3 rounded-xl bg-[#032326]/80 border border-amberGold/25 text-white placeholder-slate-400 focus:outline-none focus:border-amberGold" />
+      <input type="email" placeholder="Your Email" required class="w-full px-4 py-3 rounded-xl bg-[#032326]/80 border border-amberGold/25 text-white placeholder-slate-400 focus:outline-none focus:border-amberGold" />
+      <textarea rows="4" placeholder="Tell me about your project..." required class="w-full px-4 py-3 rounded-xl bg-[#032326]/80 border border-amberGold/25 text-white placeholder-slate-400 focus:outline-none focus:border-amberGold"></textarea>
+      <button type="submit" class="px-8 py-3 rounded-xl bg-amberGold hover:bg-yellow-500 text-[#02191b] font-bold transition">
+        Send Message
+      </button>
+      <p id="formStatus" class="text-sm text-amberGold hidden">Thank you! Your message has been sent.</p>
+    </form>
+  </section>
+
+  <footer class="border-t border-amberGold/15 py-8 text-center text-xs text-slate-400">
+    &copy; 2026 ROTHNA. All rights reserved.
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // 1. Preloader
+    (function () {
+      const preloader = document.getElementById('preloader');
+      const bar = document.getElementById('loader-bar');
+      let progress = 0;
+      let closed = false;
+
+      function hidePreloader() {
+        if (closed || !preloader) return;
+        closed = true;
+        if (bar) bar.style.width = '100%';
+        preloader.classList.add('is-done');
+        setTimeout(() => {
+          preloader.style.display = 'none';
+        }, 650);
+      }
+
+      const timer = setInterval(() => {
+        progress += 18;
+        if (bar) bar.style.width = Math.min(progress, 100) + '%';
+        if (progress >= 100) {
+          clearInterval(timer);
+          setTimeout(hidePreloader, 250);
+        }
+      }, 90);
+
+      setTimeout(hidePreloader, 2500);
+    })();
+
+    // 2. 3D Card Tilt Parallax (គាំទ្រទាំង Mouse និង Touch លើទូរស័ព្ទ)
+    const cardStage = document.querySelector('.card-stage');
+    const cardFrame = document.querySelector('.card-sole-frame');
+
+    if (cardStage && cardFrame) {
+      function updateTilt(clientX, clientY) {
+        const rect = cardStage.getBoundingClientRect();
+        const x = (clientX - rect.left) / rect.width;
+        const y = (clientY - rect.top) / rect.height;
+
+        const rotateX = (0.5 - y) * 18;
+        const rotateY = (x - 0.5) * 20;
+
+        cardFrame.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+        cardFrame.style.setProperty('--mouse-x', `${x * 100}%`);
+        cardFrame.style.setProperty('--mouse-y', `${y * 100}%`);
+        cardFrame.classList.add('is-active');
+      }
+
+      function resetTilt() {
+        cardFrame.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        cardFrame.classList.remove('is-active');
+      }
+
+      cardStage.addEventListener('mousemove', (e) => {
+        updateTilt(e.clientX, e.clientY);
+      });
+      cardStage.addEventListener('mouseleave', resetTilt);
+
+      cardStage.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          const touch = e.touches[0];
+          updateTilt(touch.clientX, touch.clientY);
+        }
+      }, { passive: true });
+      cardStage.addEventListener('touchend', resetTilt);
+      cardStage.addEventListener('touchcancel', resetTilt);
+    }
+
+    // 3. Active Navigation Pill on Scroll
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach((link) => {
+            link.classList.toggle('active', link.dataset.section === id);
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -50% 0px', threshold: 0 });
+    sections.forEach((sec) => sectionObserver.observe(sec));
+
+    // 4. Scroll Reveal Animations
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach((el) => revealObserver.observe(el));
+
+    // 5. Simple Contact Form Feedback
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    if (form && status) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        status.classList.remove('hidden');
+        form.reset();
+      });
+    }
+  </script>
+</body>
+</html>
